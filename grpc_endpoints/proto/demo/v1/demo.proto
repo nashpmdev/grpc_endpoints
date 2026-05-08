@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package demo.v1;
+
+// DemoService exposes two small unary RPCs suitable for API client demos.
+service DemoService {
+  // SayHello returns a friendly greeting for the given name.
+  rpc SayHello(HelloRequest) returns (HelloResponse);
+
+  // Echo returns the same text plus simple metadata (length, uppercase form).
+  rpc Echo(EchoRequest) returns (EchoResponse);
+}
+
+message HelloRequest {
+  // Display name to greet; if empty, a default is used.
+  string name = 1;
+}
+
+message HelloResponse {
+  string message = 1;
+}
+
+message EchoRequest {
+  string text = 1;
+}
+
+message EchoResponse {
+  string text = 1;
+  int32 rune_count = 2;
+  string upper = 3;
+}
